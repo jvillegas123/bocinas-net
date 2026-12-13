@@ -1,0 +1,18 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bocinas-net
+    restart: unless-stopped
+    expose:
+      - "80"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    # En Coolify NO publiques un puerto fijo del host salvo que lo necesites:
+    # Coolify/Traefik enruta bocinas.net y www.bocinas.net al puerto 80
+    # del contenedor y genera el SSL de Let's Encrypt.
